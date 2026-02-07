@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Gigs - Funngro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Green & Black Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #10B981; /* Vibrant green */
+            --secondary: #000000; /* Pure black */
+            --accent: #34D399; /* Light green accent */
+            --dark: #111827; /* Dark gray/black */
+            --light: #ECFDF5; /* Light greenish background */
+            --gray: #6B7280; /* Gray for text */
+            --card-bg: #FFFFFF; /* White for cards */
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            box-shadow: 0 2px 20px rgba(16, 185, 129, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: white;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .page-header h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 0;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--secondary);
+        }
+        
+        .section-title span {
+            color: var(--primary);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            margin: 0 10px 30px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Categories Grid */
+        .categories {
+            padding: 80px 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+        }
+        
+        .category-header {
+            padding: 30px 30px 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .category-content {
+            padding: 0 30px 30px;
+        }
+        
+        .category-stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Earnings Calculator */
+        .calculator {
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: white;
+            padding: 60px;
+            border-radius: 15px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .calculator h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .calculator-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .calc-select {
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: none;
+            margin: 0 10px 20px;
+            font-size: 1rem;
+            min-width: 200px;
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        .calc-result {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background-color: var(--card-bg);
+            padding: 60px 0;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #E5E7EB;
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            color: var(--gray);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator {
+                padding: 40px 20px;
+            }
+            
+            .calc-result {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-rocket"></i> Funngr<span>o</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html" style="color: var(--primary);">Categories</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">For Parents</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="cta-button">Join as Teenlancer</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore <span>Gig Categories</span></h1>
+            <p>Choose from 50+ verified gig categories that match your skills and interests. Each project is tailored for teen freelancers with flexible hours and safe working conditions.</p>
+            <a href="#" class="cta-button">Start Your First Gig</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How <span>Funngro</span> Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up and build your teen-friendly profile showcasing your skills, interests, and availability.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Browse & Apply</h3>
+                    <p>Explore verified gigs in your preferred categories. Apply with your portfolio or sample work.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Complete Gigs</h3>
+                    <p>Work on approved projects with clear guidelines and deadlines. Get guidance when needed.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Paid & Grow</h3>
+                    <p>Receive secure payments to your Funngro wallet. Build your portfolio with 5-star ratings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Top <span>Gig Categories</span></h2>
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div>
+                            <h3>Social Media Management</h3>
+                            <p style="color: var(--gray);">Instagram, TikTok, YouTube</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Help small businesses grow their online presence. Create content, schedule posts, and engage with followers.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹8K-30K</div>
+                                <div class="stat-label">Monthly Earning</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">450+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.8★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div>
+                            <h3>Content Writing</h3>
+                            <p style="color: var(--gray);">Blogs, Articles, Copywriting</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Write engaging content for websites, blogs, and marketing materials. Perfect for teens with strong language skills.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹5K-25K</div>
+                                <div class="stat-label">Monthly Earning</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">380+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.7★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div>
+                            <h3>Graphic Design</h3>
+                            <p style="color: var(--gray);">Logos, Posters, Social Media</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Create visual content using Canva, Photoshop, or Illustrator. No professional experience required.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹10K-50K</div>
+                                <div class="stat-label">Per Project</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">290+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.9★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h3>Website Development</h3>
+                            <p style="color: var(--gray);">WordPress, HTML/CSS, Wix</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Build simple websites for local businesses. Use templates or custom code based on your skill level.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹15K-80K</div>
+                                <div class="stat-label">Per Project</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">210+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.8★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 5 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div>
+                            <h3>Online Tutoring</h3>
+                            <p style="color: var(--gray);">Academic Subjects, Skills</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Teach subjects you excel in to younger students. Set your own schedule and hourly rate.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹300-800/hr</div>
+                                <div class="stat-label">Hourly Rate</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">340+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.9★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 6 -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div>
+                            <h3>Video Editing</h3>
+                            <p style="color: var(--gray);">YouTube, Reels, Shorts</p>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <p>Edit videos for content creators and businesses. Use simple tools like CapCut or advanced software.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <div class="stat-value">₹7K-35K</div>
+                                <div class="stat-label">Monthly Earning</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">180+</div>
+                                <div class="stat-label">Active Gigs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.7★</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earnings Calculator -->
+    <section class="calculator">
+        <div class="container">
+            <h2>Earnings Calculator</h2>
+            <p>See how much you could earn as a Funngro Teenlancer</p>
+            
+            <div class="calculator-controls">
+                <select class="calc-select" id="categorySelect">
+                    <option value="social">Social Media Management</option>
+                    <option value="writing">Content Writing</option>
+                    <option value="design">Graphic Design</option>
+                    <option value="web">Website Development</option>
+                    <option value="tutoring">Online Tutoring</option>
+                    <option value="video">Video Editing</option>
+                </select>
+                
+                <select class="calc-select" id="hoursSelect">
+                    <option value="5">5 hours/week</option>
+                    <option value="10" selected>10 hours/week</option>
+                    <option value="15">15 hours/week</option>
+                    <option value="20">20 hours/week</option>
+                </select>
+            </div>
+            
+            <div class="calc-result" id="earningsResult">₹8,000 - ₹20,000/month</div>
+            <p>Estimated monthly earnings based on category and time commitment</p>
+            
+            <a href="#" class="cta-button" style="margin-top: 30px; background: white; color: var(--primary);">Start Earning Now</a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently <span>Asked Questions</span></h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Is Funngro safe for teenagers? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Yes, Funngro is specifically designed for teens aged 13-19. All clients and gigs are thoroughly verified by our team. We have parental controls, secure payment systems, and a dedicated safety team monitoring all activities.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How do I get paid? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Payments are made securely to your Funngro wallet upon completion of gigs. You can transfer funds to your bank account or use them for in-app purchases. Parents can also monitor and control withdrawals.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I need prior experience? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>No prior professional experience is required. Many gigs are suitable for beginners, and we provide resources to help you get started. Your passion and willingness to learn are more important than experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I balance this with school? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Funngro is designed for students. You can choose gigs with flexible hours and set your own schedule. Most teenlancers work 5-10 hours per week during weekends or after school.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-rocket"></i> Funngr<span>o</span>
+                    </a>
+                    <p style="margin-top: 20px; color: #ccc; max-width: 300px;">India's first teen-focused freelancing platform. Empowering the next generation of professionals.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Gig Categories</h3>
+                    <ul>
+                        <li><a href="#">Social Media Management</a></li>
+                        <li><a href="#">Content Writing</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                        <li><a href="#">Website Development</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Teen Safety Guide</a></li>
+                        <li><a href="#">Portfolio Building Tips</a></li>
+                        <li><a href="#">Parental Controls</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> hello@funngro.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 1800-123-4567</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Funngro. All rights reserved. Designed for teens, trusted by parents.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Earnings Calculator Logic
+        const earningsData = {
+            social: { min: 8000, max: 30000 },
+            writing: { min: 5000, max: 25000 },
+            design: { min: 10000, max: 50000 },
+            web: { min: 15000, max: 80000 },
+            tutoring: { min: 6000, max: 32000 },
+            video: { min: 7000, max: 35000 }
+        };
+        
+        const hoursMultiplier = {
+            5: 0.5,
+            10: 1,
+            15: 1.5,
+            20: 2
+        };
+        
+        function updateEarnings() {
+            const category = document.getElementById('categorySelect').value;
+            const hours = parseInt(document.getElementById('hoursSelect').value);
+            
+            const baseMin = earningsData[category].min;
+            const baseMax = earningsData[category].max;
+            const multiplier = hoursMultiplier[hours];
+            
+            const minEarnings = Math.round(baseMin * multiplier);
+            const maxEarnings = Math.round(baseMax * multiplier);
+            
+            document.getElementById('earningsResult').textContent = 
+                `₹${minEarnings.toLocaleString()} - ₹${maxEarnings.toLocaleString()}/month`;
+        }
+        
+        document.getElementById('categorySelect').addEventListener('change', updateEarnings);
+        document.getElementById('hoursSelect').addEventListener('change', updateEarnings);
+        
+        // Initialize calculator
+        updateEarnings();
+        
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Category card interaction
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryTitle = this.querySelector('h3').textContent;
+                alert(`You selected: ${categoryTitle}\n\nRedirecting to available gigs in this category...`);
+                // In a real site, this would filter/show gigs for this category
+            });
+        });
+    </script>
+</body>
+</html>
